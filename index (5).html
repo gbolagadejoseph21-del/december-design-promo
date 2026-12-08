@@ -91,13 +91,15 @@ dialog button{display:block;margin:0 0 10px auto;border:0;border-radius:10px;pad
 h1 .promo{display:table;background:linear-gradient(100deg,#4f6bff,#a22bff,#e02a6a,#a22bff,#4f6bff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;padding:0 .06em .12em 0;animation:shine 6s linear infinite,float 3s ease-in-out infinite}
 @keyframes shine{to{background-position:-150% 0}}
 @keyframes float{50%{transform:translateY(-6px)}}
-/* 12. Scroll line and dots */
-main{position:relative;padding-left:34px}
-.track{position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(124,60,255,.16)}
+/* 12. Scroll line: packages section only. Same padding on BOTH sides keeps it centred */
+#packages{padding-inline:22px}
+.track{position:absolute;left:5px;top:70px;bottom:52px;width:2px;background:rgba(124,60,255,.16)}
 .track i{display:block;width:100%;height:0;background:var(--grad)}
-.dot{position:absolute;left:-32px;top:66px;width:14px;height:14px;border-radius:50%;background:#eceaf4;border:2px solid #b9a6ea;transition:background .3s,border-color .3s,box-shadow .3s}
-.dot.on{background:#7c3cff;border-color:#7c3cff;box-shadow:0 0 0 5px rgba(124,60,255,.14)}
-@media(max-width:700px){main{padding-left:24px}.track{left:4px}.dot{left:-25px;width:12px;height:12px}}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#eceaf4;border:2px solid #b9a6ea;transition:background .3s,box-shadow .3s}
+.dot.on{background:#7c3cff;border-color:#7c3cff;box-shadow:0 0 0 4px rgba(124,60,255,.14)}
+#packages>.dot{left:0;top:70px}
+.pack .dot,.note .dot{display:none}
+@media(max-width:700px){#packages .grid{grid-template-columns:1fr}.pack .dot,.note .dot{display:block;left:-22px;top:32px}.pack.hot .dot{left:-23px}.note{position:relative}.note .dot{left:-22px}}
 /* 13. Fade in on scroll (only hidden if the script is running) */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .reveal.show{opacity:1;transform:none}
@@ -154,18 +156,15 @@ main{position:relative;padding-left:34px}
   <a class="btn small" href="https://wa.me/2348154223510?text=Hello%20Joseph%2C%20I%20saw%20your%20December%20Design%20Promo%20and%20would%20like%20to%20talk.">WhatsApp us</a>
 </header>
 <main id="top">
-  <div class="track" aria-hidden="true"><i></i></div>
 
-  <div class="card hero">
-    <span class="dot"></span><span class="ball swing" aria-hidden="true" style="right:8%;--len:70px;--size:46px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span><span class="ball swing" aria-hidden="true" style="right:20%;--len:130px;--size:36px;animation-delay:-1.5s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span><span class="ball swing extra" aria-hidden="true" style="right:31%;--len:46px;--size:30px;animation-delay:-2.6s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
+  <div class="card hero"><span class="ball swing" aria-hidden="true" style="right:8%;--len:70px;--size:46px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span><span class="ball swing" aria-hidden="true" style="right:20%;--len:130px;--size:36px;animation-delay:-1.5s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span><span class="ball swing extra" aria-hidden="true" style="right:31%;--len:46px;--size:30px;animation-delay:-2.6s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
     <span class="pill">20% off · Dec 1 to 31, 2026</span>
     <h1>December Design <span class="grad promo">Promo.</span></h1>
     <p class="lead">We want to help your brand show up well this December, with clear designs that tell people what you offer.</p>
     <div class="actions"><a class="btn" href="#packages">See packages</a><a class="btn ghost" href="#work">See our work</a></div>
   </div>
 
-  <section>
-    <span class="dot"></span><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
+  <section><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
     <h2>How we can <span class="grad">help you.</span></h2>
     <div class="grid">
       <div class="card help"><span class="icon" style="background:linear-gradient(135deg,#4f6bff,#7c3cff)">1</span><h3>Get noticed</h3><p class="muted">Social media designs for your offers and announcements.</p></div>
@@ -175,48 +174,46 @@ main{position:relative;padding-left:34px}
   </section>
 
   <section id="packages">
+    <div class="track" aria-hidden="true"><i></i></div>
     <span class="dot"></span><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
     <h2>Choose your <span class="grad">package.</span></h2>
-    <div class="grid"><article class="card pack"><h3>Starter</h3><p class="muted">To stay consistent</p>
+    <div class="grid"><article class="card pack"><span class="dot"></span><h3>Starter</h3><p class="muted">To stay consistent</p>
 <p class="old">₦128,750</p><p class="price">₦103,000</p><p class="muted">about $73.65 · you save ₦25,750</p>
 <p class="days">Delivery within 3 to 5 days</p><ul><li>10 static designs</li><li>2 carousels (up to 5 slides each)</li><li>1 motion design (up to 15 seconds)</li><li>10 captions</li><li>Monthly content direction</li><li>2 revision rounds per design</li></ul>
-<a class="btn ghost" href="https://wa.me/2348154223510?text=Hello%20Joseph%2C%20I%20am%20interested%20in%20the%20Starter%20package%20%28N103%2C000%29%20in%20your%20December%20Design%20Promo.">Choose Starter</a></article><article class="card pack hot"><em>Recommended</em><h3>Growth</h3><p class="muted">To grow your presence</p>
+<a class="btn ghost" href="https://wa.me/2348154223510?text=Hello%20Joseph%2C%20I%20am%20interested%20in%20the%20Starter%20package%20%28N103%2C000%29%20in%20your%20December%20Design%20Promo.">Choose Starter</a></article><article class="card pack hot"><em>Recommended</em><span class="dot"></span><h3>Growth</h3><p class="muted">To grow your presence</p>
 <p class="old">₦226,875</p><p class="price">₦181,500</p><p class="muted">about $129.65 · you save ₦45,375</p>
 <p class="days">Delivery within 5 to 7 days</p><ul><li>12 static designs</li><li>4 carousels (up to 5 slides each)</li><li>2 motion designs (up to 15 seconds each)</li><li>Captions included</li><li>Monthly content direction</li><li>3 revision rounds per design</li></ul>
-<a class="btn" href="https://wa.me/2348154223510?text=Hello%20Joseph%2C%20I%20am%20interested%20in%20the%20Growth%20package%20%28N181%2C500%29%20in%20your%20December%20Design%20Promo.">Choose Growth</a></article><article class="card pack"><h3>Premium</h3><p class="muted">For bigger campaigns</p>
+<a class="btn" href="https://wa.me/2348154223510?text=Hello%20Joseph%2C%20I%20am%20interested%20in%20the%20Growth%20package%20%28N181%2C500%29%20in%20your%20December%20Design%20Promo.">Choose Growth</a></article><article class="card pack"><span class="dot"></span><h3>Premium</h3><p class="muted">For bigger campaigns</p>
 <p class="old">₦307,500</p><p class="price">₦246,000</p><p class="muted">about $176.02 · you save ₦61,500</p>
 <p class="days">Delivery within 7 to 12 days</p><ul><li>15 static designs</li><li>4 carousels (up to 5 slides each)</li><li>2 motion designs (up to 25 seconds each)</li><li>Captions included</li><li>Monthly content direction</li><li>4 revision rounds per design</li></ul>
 <a class="btn ghost" href="https://wa.me/2348154223510?text=Hello%20Joseph%2C%20I%20am%20interested%20in%20the%20Premium%20package%20%28N246%2C000%29%20in%20your%20December%20Design%20Promo.">Choose Premium</a></article></div>
     <div class="card note">
+      <span class="dot"></span>
       <p><b>Payment:</b> pay 50% or 100% to start. Any balance is paid after you approve the designs, before final files are sent.</p>
       <p class="muted">Delivery days start after payment and your brand materials are received. The 20% discount is for new clients booking Dec 1 to 31, 2026, and covers the first month. Extra work is billed separately. Dollar amounts are approximate; you pay the naira price.</p>
     </div>
   </section>
 
-  <section id="work">
-    <span class="dot"></span><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span>
+  <section id="work"><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span>
     <h2>Work we have <span class="grad">designed.</span></h2>
     <div class="grid"><figure class="card"><button class="shot" type="button" data-full="assets/quvex-launch.jpg"><img src="assets/quvex-launch.jpg" width="819" height="1024" loading="lazy" alt="Quvex crypto wallet launch post"></button><figcaption><b>Quvex</b><span>Launch design</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/quvex-soon.jpg"><img src="assets/quvex-soon.jpg" width="1120" height="1400" loading="lazy" alt="Quvex launching soon post"></button><figcaption><b>Quvex</b><span>Coming soon post</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/quvex-why.jpg"><img src="assets/quvex-why.jpg" width="819" height="1024" loading="lazy" alt="Why thousands will choose Quvex post"></button><figcaption><b>Quvex</b><span>Product features</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/kingzprime-swaps.jpg"><img src="assets/kingzprime-swaps.jpg" width="1120" height="1400" loading="lazy" alt="Kingzprime free crypto swaps post"></button><figcaption><b>Kingzprime</b><span>Social campaign</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/kingzprime-zero-fee.jpg"><img src="assets/kingzprime-zero-fee.jpg" width="1120" height="1400" loading="lazy" alt="Kingzprime zero-fee swaps post"></button><figcaption><b>Kingzprime</b><span>Educational post</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/tamsey.jpg"><img src="assets/tamsey.jpg" width="1120" height="1400" loading="lazy" alt="Tamsey brand identity mockups"></button><figcaption><b>Tamsey</b><span>Brand identity</span></figcaption></figure></div>
     <div class="grid wide"><figure class="card"><button class="shot" type="button" data-full="assets/kingzprime-app.jpg"><img src="assets/kingzprime-app.jpg" width="1400" height="733" loading="lazy" alt="Kingzprime app banner"></button><figcaption><b>Kingzprime</b><span>App campaign</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/kingzprime-bills.jpg"><img src="assets/kingzprime-bills.jpg" width="1400" height="733" loading="lazy" alt="Kingzprime bill payment banner"></button><figcaption><b>Kingzprime</b><span>Bill payment campaign</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/kingzprime-finance.jpg"><img src="assets/kingzprime-finance.jpg" width="1400" height="733" loading="lazy" alt="Kingzprime finance banner"></button><figcaption><b>Kingzprime</b><span>Finance campaign</span></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/grofund.jpg"><img src="assets/grofund.jpg" width="1400" height="1050" loading="lazy" alt="Grofund billboard design"></button><figcaption><b>Grofund</b><span>Brand identity</span></figcaption></figure></div>
     <p class="center"><a class="btn ghost" href="https://www.behance.net/gbolagadejoseph">More on Behance</a></p>
   </section>
 
-  <section>
-    <span class="dot"></span><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
+  <section><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
     <h2>What clients <span class="grad">said.</span></h2>
     <div class="grid"><figure class="card"><button class="shot" type="button" data-full="assets/feedback-strategy.jpg"><img src="assets/feedback-strategy.jpg" width="1400" height="912" loading="lazy" alt="Client message praising a brand strategy"></button><figcaption><b>“This is a job well done!”</b></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/feedback-impact.jpg"><img src="assets/feedback-impact.jpg" width="1400" height="698" loading="lazy" alt="Client message of appreciation"></button><figcaption><b>“Sincerely I'm impressed.”</b></figcaption></figure><figure class="card"><button class="shot" type="button" data-full="assets/feedback-flyers.jpg"><img src="assets/feedback-flyers.jpg" width="1400" height="823" loading="lazy" alt="Kingzprime message after flyer delivery"></button><figcaption><b>“You did good”</b></figcaption></figure></div>
   </section>
 
-  <section>
-    <span class="dot"></span><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
+  <section><span class="ball " aria-hidden="true" style="right:2%;--len:34px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span><span class="ball extra" aria-hidden="true" style="right:10%;--len:16px;--size:18px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleIndigo"/></svg></span>
     <h2>Quick <span class="grad">questions.</span></h2>
     <details class="card"><summary>How do I start?</summary><p>Choose a package and send us a WhatsApp message. We agree on what you need, then you make payment.</p></details>
     <details class="card"><summary>Do I need to bring content ideas?</summary><p>No. Content direction is included. Just tell us about your business and your goals.</p></details>
     <details class="card"><summary>Can you do branding, websites or automation?</summary><p>Yes. These are quoted separately from the December packages. Send us a message.</p></details>
   </section>
 
-  <div class="card end">
-    <span class="dot"></span><span class="ball " aria-hidden="true" style="right:6%;--len:30px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span><span class="ball " aria-hidden="true" style="right:88%;--len:20px;--size:22px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span>
+  <div class="card end"><span class="ball " aria-hidden="true" style="right:6%;--len:30px;--size:26px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleRed"/></svg></span><span class="ball " aria-hidden="true" style="right:88%;--len:20px;--size:22px;animation-delay:0s"><svg viewBox="0 0 44 54"><use href="#ornamentBaubleGold"/></svg></span>
     <h2 style="margin:0">Let us help your brand.</h2>
     <p>Tell us what you are working on this December.</p>
     <a class="btn" href="https://wa.me/2348154223510?text=Hello%20Joseph%2C%20I%20saw%20your%20December%20Design%20Promo%20and%20would%20like%20to%20talk.">Chat on WhatsApp</a>
@@ -249,17 +246,16 @@ if ("IntersectionObserver" in window) {
   blocks.forEach(block => { block.classList.add("reveal"); watcher.observe(block); });
 }
 
-// Scroll line: grows as you scroll and lights each dot it reaches
-const main = document.querySelector("main");
-const fill = document.querySelector(".track i");
-const dots = document.querySelectorAll(".dot");
+// Scroll line: fills while you scroll through the packages and lights each dot
+const packages = document.getElementById("packages");
+const track = packages.querySelector(".track");
+const fill = track.querySelector("i");
+const dots = packages.querySelectorAll(".dot");
 function drawLine() {
-  const progress = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
-  const point = innerHeight * (0.35 + 0.65 * progress);   // where on the screen the line tip sits
-  const box = main.getBoundingClientRect();
-  const height = Math.max(0, Math.min(box.height, point - box.top));
+  const box = track.getBoundingClientRect();
+  const height = Math.max(0, Math.min(box.height, innerHeight * 0.65 - box.top));
   fill.style.height = height + "px";
-  dots.forEach(dot => dot.classList.toggle("on", dot.getBoundingClientRect().top - box.top <= height));
+  dots.forEach(dot => dot.classList.toggle("on", height > 0 && dot.getBoundingClientRect().top - box.top <= height));
 }
 addEventListener("scroll", drawLine, { passive: true });
 addEventListener("resize", drawLine);
